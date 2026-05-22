@@ -13,9 +13,6 @@ function TrendingSection(props) {
             🔥 Trending Now
           </h1>
 
-          <button className="text-pink-600 hover:text-pink-400 transition">
-            See all →
-          </button>
         </div>
 
         {/* Cards */}

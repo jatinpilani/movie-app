@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function HeroSection(props) {
   const movie = props?.senddata?.[9];
@@ -66,15 +67,13 @@ function HeroSection(props) {
 
               {/* BUTTONS */}
               <div className="flex flex-col sm:flex-row gap-4 py-6 justify-center md:justify-start">
-
+               <Link to={`/movie/${movie.id}`}>
+                
                 <button className="bg-pink-500 px-6 py-2 rounded-full hover:bg-pink-600 transition">
                   Play Trailer
                 </button>
-
-                <button className="border px-6 py-2 rounded-full hover:border-pink-600 hover:text-pink-600 transition">
-                  Add to Watchlist
-                </button>
-
+                </Link>
+              
               </div>
 
             </div>

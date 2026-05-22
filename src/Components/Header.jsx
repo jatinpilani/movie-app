@@ -1,5 +1,6 @@
 import axios from "axios";
 import React, { useEffect, useState, useRef } from "react";
+import { Link } from "react-router-dom";
 
 function Header(props) {
   const [searchUrl, setSearchUrl] = useState("");
@@ -8,7 +9,6 @@ function Header(props) {
 
   const timerRef = useRef(null);
 
-  // 🔹 Debounced search input
   const searchData = (e) => {
     const value = e.target.value;
 
@@ -24,7 +24,6 @@ function Header(props) {
     }, 500);
   };
 
-  // 🔹 Fetch search results
   const fetchSearch = async () => {
     if (!searchUrl) return;
 
@@ -71,15 +70,14 @@ function Header(props) {
             placeholder="Search Movies..."
           />
 
-          <button className="bg-pink-600 px-3 py-1 rounded-2xl hover:bg-pink-700 transition">
-            Sign In
-          </button>
+        
 
           {/* SEARCH DROPDOWN */}
           {results.length > 0 && showResults && (
             <div className="absolute top-12 left-0 w-full md:w-80 bg-[#111827] rounded-lg shadow-lg max-h-80 overflow-y-auto z-50">
 
               {results.slice(0, 8).map((movie) => (
+                 <Link to={`/movie/${movie.id}`}>
                 <div
                   key={movie.id}
                   className="flex gap-3 p-2 hover:bg-gray-800 cursor-pointer"
@@ -105,6 +103,7 @@ function Header(props) {
                   </div>
 
                 </div>
+                </Link>
               ))}
 
             </div>
